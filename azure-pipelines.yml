@@ -30,3 +30,11 @@ stages:
                repository: 'ananth01'
                command: 'buildAndPush'
                Dockerfile: '**/Dockerfile'
+
+           - task: Docker@2
+             inputs:
+               containerRegistry: 'service-tri'
+               repository: 'ananth01'
+               command: 'buildAndPush'
+               Dockerfile: '$(Build.SourcesDirectory)/Dockerfile'
+               buildContext: '$(Build.Sourcedirectory)'
