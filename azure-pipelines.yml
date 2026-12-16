@@ -12,7 +12,7 @@ pool:
 variables:
   dockerRegisteryServiceConnection: '9f48acb1-c9ee-4282-85f1-5adda82944d1'
   repository: 'ananth01'
-  containerRegistery: 'gsklbareg.azurecr.io'
+  containerRegistery: 'offinregistry.azurecr.io'
   dockerfilePath: '$(Build.SourcesDirectory)/Dockerfile'
   buildcontext : '$(Build.Sourcedirectory)'
   tag : '$(Build.BuildId)'
@@ -26,15 +26,9 @@ stages:
         steps:
            - task: Docker@2
              inputs:
-               containerRegistry: 'service-tri'
-               repository: 'ananth01'
+               containerRegistry: 'sai connection'
+               repository: '$(containerRegistery)'
                command: 'buildAndPush'
-               Dockerfile: '**/Dockerfile'
-
-           - task: Docker@2
-             inputs:
-               containerRegistry: 'service-tri'
-               repository: 'ananth01'
-               command: 'buildAndPush'
-               Dockerfile: '$(Build.SourcesDirectory)/Dockerfile'
-               buildContext: '$(Build.Sourcedirectory)'
+               Dockerfile: '$(dockerfilePath)'
+               buildContext: '$(buildcontext)'
+               tags: '$(tag)'
