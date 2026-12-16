@@ -7,7 +7,7 @@ trigger:
 - main
 
 pool:
-  vmImage: ubuntu-latest
+  name: saipool
 
 variables:
   dockerRegisteryServiceConnection: '9f48acb1-c9ee-4282-85f1-5adda82944d1'
