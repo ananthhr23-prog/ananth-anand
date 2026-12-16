@@ -14,7 +14,7 @@ variables:
   repository: 'ananth01'
   containerRegistery: 'offinregistry.azurecr.io'
   dockerfilePath: '$(Build.SourcesDirectory)/Dockerfile'
-  buildcontext : '$(Build.Sourcedirectory)'
+  buildcontext : '$(Build.Sourcesdirectory)'
   tag : '$(Build.BuildId)'
 
 stages:
