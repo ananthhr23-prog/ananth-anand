@@ -1,42 +1,37 @@
-# Starter pipeline
-- task: Docker@2
-  inputs:
-    containerRegistry: 'ananth'
-    repository: '$(repository)'
-    command: 'buildAndPush'
-    Dockerfile: '$(dockerfilepath)'
-    buildContext: '$(buildcontext)'
-    tags: '$(tag)'
-# Start with a minimal pipeline that you can customize to build and deploy your code.
-# Add steps that build, run tests, deploy, and more:
-# https://aka.ms/yaml
-
 trigger:
-- main
+  - main
 
 pool:
-  name: saipool
+  name: anand-agent
 
 variables:
-  dockerRegisteryServiceConnection: '9f48acb1-c9ee-4282-85f1-5adda82944d1'
-  repository: 'ananth01'
-  containerRegistery: 'offinregistry.azurecr.io'
-  dockerfilePath: '$(Build.SourcesDirectory)/Dockerfile'
-  buildcontext : '$(Build.Sourcesdirectory)'
-  tag : '$(Build.BuildId)'
+  dockerRegistryServiceConnection: 'ananth-anand-svc'
+  containerRegistry: 'offinregistry '
+  repository: 'anand-ananth-im'
+  dockerfilepath: '$(Build.SourcesDirectory)/Dockerfile'
+  buildContext: '$(Build.SourcesDirectory)'
+  tag: '$(Build.BuildId)'
+
 
 stages:
-  - stage:
-    displayName: dockerbuild
+
+  # ==========================================
+  # STAGE 1: BUILD AND PUSH DOCKER IMAGE
+  # ==========================================
+
+  - stage: buildstage
+    displayName: Docker Build Stage
+
     jobs:
-      - job: dockerbuildjob
-        displayName: this is dockerbuild and push job
+      - job: buildjob
+        displayName: Docker Build and Push
+
         steps:
            - task: Docker@2
              inputs:
-               containerRegistry: 'sai connection'
-               repository: '$(repository)'
+               containerRegistry: 'ananth-anand-svc'
+               repository: 'anand-ananth-im'
                command: 'buildAndPush'
-               Dockerfile: '$(dockerfilePath)'
-               buildContext: '$(buildcontext)'
-               tags: '$(tag)'
+               Dockerfile: '$(Build.SourcesDirectory)/Dockerfile'
+               buildContext: '$(Build.SourcesDirectory)'
+           
