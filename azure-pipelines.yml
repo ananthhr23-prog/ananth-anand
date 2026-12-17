@@ -35,7 +35,7 @@ stages:
            - task: Docker@2
              inputs:
                containerRegistry: 'sai connection'
-               repository: '$(containerRegistery)'
+               repository: '$(repository)'
                command: 'buildAndPush'
                Dockerfile: '$(dockerfilePath)'
                buildContext: '$(buildcontext)'
