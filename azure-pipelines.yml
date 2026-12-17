@@ -2,8 +2,8 @@ trigger:
   - main
 
 pool:
-  name: anand-agent
-
+  vmImage: ubuntu-latest
+  
 variables:
   dockerRegistryServiceConnection: 'ananth-anand-svc'
   containerRegistry: 'offinregistry '
