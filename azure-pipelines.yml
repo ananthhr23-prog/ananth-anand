@@ -14,11 +14,6 @@ variables:
 
 
 stages:
-
-  # ==========================================
-  # STAGE 1: BUILD AND PUSH DOCKER IMAGE
-  # ==========================================
-
   - stage: buildstage
     displayName: Docker Build Stage
 
@@ -34,4 +29,11 @@ stages:
                command: 'buildAndPush'
                Dockerfile: '$(Build.SourcesDirectory)/Dockerfile'
                buildContext: '$(Build.SourcesDirectory)'
-           
+           - task: Docker@2
+             inputs:
+               containerRegistry: 'ananth-anand-svc'
+               repository: '$(repository)'
+               command: 'buildAndPush'
+               Dockerfile: '$(dockerfilepath)'
+               buildContext: '$(buildcontext)'
+               tags: '$(tag)'
